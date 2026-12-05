@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#210b25">
+<meta name="description" content="FlappyBro — flap a little green bird through the Minecraft-inspired Nether.">
+<title>FlappyBro — Nether Flight</title>
+<style>
+:root{color-scheme:dark;--ink:#fff4df;--muted:#d6b7a7;--hot:#ff6b35;--panel:#240e27;--line:#744052}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#100814;color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif}
+body{min-height:100svh;display:grid;place-items:center;padding:18px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#552039 0,#210e25 45%,#100814 100%)}
+.shell{width:min(100%,520px);display:grid;gap:14px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:45px;height:45px;display:grid;place-items:center;border:2px solid #a64e45;border-radius:13px;background:linear-gradient(145deg,#387a3a,#183d2c);font-size:26px;box-shadow:0 5px 0 #180b1c}.brand h1{font-size:clamp(22px,6vw,29px);letter-spacing:1px;line-height:1;margin:0;text-shadow:0 3px #672b3a}.brand p{margin:5px 0 0;color:#d9a99c;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.pill{border:1px solid #794450;background:#2a1128;color:#f6d9c7;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800}
+.game-frame{position:relative;border:3px solid #743a45;border-radius:20px;padding:7px;background:#190d20;box-shadow:0 12px 0 #0a0610,0 24px 60px #0008;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:420/640;border-radius:12px;background:#421629;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
+.hud{position:absolute;inset:18px 17px auto;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 3px #35101e}.score{font-size:clamp(32px,9vw,44px);font-weight:1000;line-height:1}.score small{display:block;font-size:10px;letter-spacing:2px;color:#ffd8bc;text-align:center}.best{font-size:12px;font-weight:900;text-align:right;color:#ffe2c6}.overlay{position:absolute;inset:7px;display:grid;place-items:center;border-radius:12px;background:#160b1dbb;padding:22px;text-align:center}.overlay.hidden{display:none}.modal{width:min(100%,300px);padding:22px 18px;border:2px solid #a34c4d;border-radius:18px;background:linear-gradient(160deg,#421b35,#1d1025);box-shadow:0 8px 0 #160916}.eyebrow{font-size:10px;letter-spacing:3px;color:#ffb17f;font-weight:900}.modal h2{font-size:30px;line-height:1.05;margin:8px 0;color:#fff0d6;text-shadow:0 3px #8d3c42}.modal p{color:#e5c5b8;font-size:13px;line-height:1.55;margin:8px 0 17px}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(#ff9b4e,#e34d35);color:#24101c;font-weight:1000;font-size:13px;box-shadow:0 4px 0 #8b2b36;cursor:pointer}.btn.secondary{background:#4a2a43;color:#ffe8d8;box-shadow:0 4px 0 #241322;border:1px solid #815064}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8b2b36}.btn:focus-visible{outline:3px solid #ffe3a2;outline-offset:3px}
+.toolbar{display:flex;gap:9px}.toolbar .btn{flex:1;padding:11px 8px}.help{display:flex;justify-content:space-between;gap:10px;color:#c9a8a6;font-size:11px;line-height:1.5}.help strong{color:#ffe0c2}.footer{text-align:center;color:#916c79;font-size:10px;letter-spacing:1px}
+@media(max-width:420px){body{padding:10px}.shell{gap:10px}.game-frame{padding:5px;border-radius:16px}.overlay{inset:5px}.modal{padding:18px 14px}.help{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">🐤</div><div><h1>FLAPPYBRO</h1><p>Nether Flight</p></div></div><div class="pill">◆ OVERWORLD? NEVER.</div></header>
+<section class="game-frame" aria-label="FlappyBro game">
+<canvas id="game" width="420" height="640" aria-label="Game area. Tap, click, or press Space to flap."></canvas>
+<div class="hud"><div class="score" id="score">0<small>SCORE</small></div><div class="best" id="best">BEST<br>0</div></div>
+<div class="overlay" id="overlay"><div class="modal"><div class="eyebrow">A NETHER ADVENTURE</div><h2 id="panelTitle">READY TO FLAP?</h2><p id="panelText">Guide your tiny green buddy through the basalt gates. Don't touch the lava!</p><div class="actions"><button class="btn" id="startBtn">START GAME</button></div></div></div>
+</section>
+<div class="toolbar"><button class="btn secondary" id="pauseBtn" type="button">Ⅱ PAUSE</button><button class="btn secondary" id="soundBtn" type="button">♫ SOUND ON</button><button class="btn secondary" id="restartBtn" type="button">↻ RESET</button></div>
+<div class="help"><span><strong>SPACE / ↑ / CLICK / TAP</strong> to flap</span><span><strong>P</strong> pause · <strong>R</strong> restart</span></div>
+<div class="footer">MADE FOR THE BRAVE • WATCH YOUR WINGS</div>
+</main>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const W=420,H=640,groundY=580;
+let state='ready',bird,pipes,particles,score,best,frame,lastTime=0,acc=0,soundOn=true,audio=null,shake=0;
+try{best=Number(localStorage.getItem('flappybro-best')||0)}catch{best=0}
+$('best').innerHTML='BEST<br>'+best;
+const rand=(a,b)=>a+Math.random()*(b-a);
+function beep(freq=500,duration=.07,type='square',volume=.035){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.value=volume;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.stop(audio.currentTime+duration)}catch{}}
+function reset(){bird={x:112,y:280,vy:0,rot:0};pipes=[];particles=[];score=0;frame=0;shake=0;$('score').innerHTML='0<small>SCORE</small>';for(let i=0;i<3;i++)addPipe(490+i*245);state='ready';}
+function addPipe(x){const gap=Math.max(142,176-Math.floor(score/8)*4);const top=rand(105,groundY-gap-115);pipes.push({x,top,gap,passed:false,glow:rand(0,6)});}
+function flap(){if(state==='ready'){state='playing';$('overlay').classList.add('hidden')}if(state!=='playing')return;bird.vy=-390;bird.rot=-.42;beep(620,.055,'square',.025);for(let i=0;i<5;i++)particles.push({x:bird.x-12,y:bird.y+8,vx:rand(-65,-15),vy:rand(-40,40),life:rand(.2,.45),max:.45,size:rand(2,5),color:'#a9e66d'});}
+function start(){reset();flap();}
+function pause(){if(state==='playing'){state='paused';$('pauseBtn').textContent='▶ RESUME';showPanel('PAUSED','Take a breather, Nether explorer. Your run is waiting.','RESUME')}else if(state==='paused'){state='playing';$('overlay').classList.add('hidden');$('pauseBtn').textContent='Ⅱ PAUSE'}}
+function showPanel(title,desc,button){$('panelTitle').textContent=title;$('panelText').textContent=desc;$('startBtn').textContent=button;$('overlay').classList.remove('hidden')}
+function gameOver(){if(state!=='playing')return;state='over';shake=13;beep(115,.3,'sawtooth',.06);for(let i=0;i<22;i++)particles.push({x:bird.x,y:bird.y,vx:rand(-180,180),vy:rand(-190,120),life:rand(.3,.8),max:.8,size:rand(3,7),color:['#ffb34d','#ff573d','#b7e66b'][i%3]});if(score>best){best=score;try{localStorage.setItem('flappybro-best',best)}catch{}$('best').innerHTML='BEST<br>'+best}showPanel('YOU DIED!','Score: '+score+' · Best: '+best+' — The Nether claims another one.','PLAY AGAIN');$('pauseBtn').textContent='Ⅱ PAUSE'}
+function update(dt){if(state!=='playing')return;frame+=dt;bird.vy=Math.min(560,bird.vy+1120*dt);bird.y+=bird.vy*dt;bird.rot=Math.min(1.25,bird.rot+2.5*dt);
+const speed=174+Math.min(100,score*2.1);
+for(const p of pipes){p.x-=speed*dt;if(!p.passed&&p.x+70<bird.x){p.passed=true;score++;$('score').innerHTML=score+'<small>SCORE</small>';beep(820,.06,'triangle',.035);}}
+if(pipes.length&&pipes[pipes.length-1].x<245)addPipe(pipes[pipes.length-1].x+245);pipes=pipes.filter(p=>p.x>-90);
+for(const p of pipes){const bx=bird.x-15,by=bird.y-13,bw=30,bh=26;if(bx+bw>p.x&&bx<p.x+70&&(by<p.top||by+bh>p.top+p.gap))gameOver();}
+if(bird.y+15>groundY||bird.y-15<0)gameOver();
+for(const q of particles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=300*dt;q.life-=dt}particles=particles.filter(q=>q.life>0);shake=Math.max(0,shake-35*dt);
+}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function drawBackground(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#351329');g.addColorStop(.55,'#782b36');g.addColorStop(1,'#c44b32');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // distant crimson cliffs
+ for(let i=0;i<7;i++){const x=((i*93-frame*13)%650+650)%650-100;const h=145+(i%3)*48;rect(x,groundY-h,72,h,'#4a2035');rect(x+10,groundY-h+18,10,h-18,'#64283a');rect(x+48,groundY-h+36,12,h-36,'#32182e');}
+ // lava glow and floating embers
+ const glow=ctx.createRadialGradient(220,groundY,10,220,groundY,260);glow.addColorStop(0,'#ff9b3d88');glow.addColorStop(1,'#ff482000');ctx.fillStyle=glow;ctx.fillRect(0,330,W,250);
+ for(let i=0;i<28;i++){const x=(i*79+Math.sin(frame*1.4+i)*20)%W,y=(groundY-((frame*27+i*47)%360));rect(x,y,3,3,i%3?'#ffb05a':'#ff6545');}
+ // basalt silhouettes
+ for(let i=0;i<12;i++){const x=((i*51-frame*27)%520+520)%520-50;const h=20+(i%4)*9;rect(x,groundY-h,17,h,'#271b2b');rect(x+4,groundY-h-7,9,7,'#38202e');}
+}
+function drawPipe(p){const x=Math.round(p.x),w=70;const bottom=p.top+p.gap;const stone='#312d3c',edge='#514453',hot='#e45b42';
+function pillar(y,h,flip){rect(x,y,w,h,stone);rect(x+5,y,8,h,'#463746');rect(x+w-12,y,7,h,'#211b2a');for(let yy=y+12;yy<y+h-5;yy+=27){rect(x+17,yy,34,3,edge);rect(x+21,yy+5,24,2,'#241d2b');}rect(x-5,flip?y+h-19:y-7,w+10,19,'#5a3d48');rect(x-5,flip?y+h-19:y-7,w+10,5,'#8a514b');rect(x+8,flip?y+h-8:y-1,7,4,hot);}
+pillar(0,p.top,true);pillar(bottom,groundY-bottom,false);
+}
+function drawBird(){ctx.save();ctx.translate(bird.x,bird.y);ctx.rotate(bird.rot); // pixel bird
+rect(-15,-10,27,22,'#4caa45');rect(-10,-15,17,7,'#65c94e');rect(-13,8,21,5,'#2e7d3b');rect(-20,-5,9,12,'#3c963e');rect(-7,-5,7,6,'#f6f0ce');rect(-5,-4,3,4,'#1b2023');rect(10,0,13,7,'#f5a33c');rect(13,2,9,3,'#d96c32');rect(-11,0,12,5,'#8ce064');rect(-4,10,5,4,'#e8a34a');rect(4,10,5,4,'#e8a34a');ctx.restore();}
+function drawGround(){rect(0,groundY,W,H-groundY,'#25182a');rect(0,groundY,W,9,'#6a3b42');rect(0,groundY+9,W,5,'#b94c38');for(let x=-(frame*70%44);x<W;x+=44){rect(x,groundY+23,30,7,'#3a2633');rect(x+7,groundY+40,22,5,'#49303a');}rect(0,groundY+H*.08,W,4,'#160f20');}
+function draw(){ctx.save();if(shake)ctx.translate(rand(-shake,shake),rand(-shake,shake));drawBackground();for(const p of pipes)drawPipe(p);drawGround();for(const q of particles){ctx.globalAlpha=Math.max(0,q.life/q.max);rect(q.x,q.y,q.size,q.size,q.color)}ctx.globalAlpha=1;if(state!=='over'||bird.y<groundY)drawBird();ctx.restore();if(state==='ready'){ctx.fillStyle='#fff0d4';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('TAP OR PRESS SPACE TO FLY',210,440)}}
+function loop(t){const dt=Math.min(.035,(t-lastTime)/1000||0);lastTime=t;update(dt);draw();requestAnimationFrame(loop)}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='ready'||state==='playing')flap()});
+$('startBtn').addEventListener('click',()=>{if(state==='paused'){pause();return}start()});
+$('pauseBtn').addEventListener('click',pause);$('restartBtn').addEventListener('click',start);
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)beep(600,.06)});
+window.addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(state==='ready')start();else if(state==='playing')flap();else if(state==='over')start()}if(e.code==='KeyP'||e.code==='Escape')pause();if(e.code==='KeyR')start();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause()});
+reset();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
